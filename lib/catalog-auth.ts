@@ -23,7 +23,8 @@ async function signData(data: string): Promise<string> {
  * Ví dụ kết quả: "1794905600.a1b2c3d4e5f60718"
  */
 export async function generateExpiringKey(hoursValid = 24): Promise<string> {
-  const expiresAt = Math.floor(Date.now() / 1000) + hoursValid * 3600;
+  // Bọc Math.floor cho toàn bộ biểu thức để expiresAt luôn là số nguyên
+  const expiresAt = Math.floor(Date.now() / 1000 + hoursValid * 3600);
   const sig = await signData(String(expiresAt));
   return `${expiresAt}.${sig}`;
 }

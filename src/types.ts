@@ -16,7 +16,7 @@ export type ProductDetail = {
   description: string[];
   carousel: string[];
   shortDescription: string;
-  video: string;
+  video: string | null;
 };
 
 export type BrandType = {

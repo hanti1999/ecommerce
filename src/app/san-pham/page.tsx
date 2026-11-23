@@ -1,27 +1,32 @@
 import ProductList from '@/components/ProductList';
-import { db } from '../../../database/drizzle';
 import { brands } from '../../../database/schema';
+import { db } from '../../../database/drizzle';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Danh mục sản phẩm | Gas Hiền Phát',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 const ProductPage = async ({
   searchParams,
 }: {
   searchParams: Promise<{
-    category: string;
-    sort: string;
-    brand: string;
-    search: string;
-    page: string;
+    category?: string;
+    sort?: string;
+    brand?: string;
+    search?: string;
+    page?: string;
   }>;
 }) => {
-  const category = (await searchParams).category;
-  const brand = (await searchParams).brand;
-  const sort = (await searchParams).sort;
-  const search = (await searchParams).search;
-  const page = (await searchParams).page;
+  const { category, brand, sort, search, page } = await searchParams;
   const brandsList = await db.select().from(brands);
 
   return (
-    <div>
+    <div className='container mt-6'>
       <ProductList
         category={category}
         params='products'

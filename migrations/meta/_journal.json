@@ -57,6 +57,13 @@
       "when": 1794564747288,
       "tag": "0007_neat_satana",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795425381083,
+      "tag": "0008_dapper_lady_bullseye",
+      "breakpoints": true
     }
   ]
 }

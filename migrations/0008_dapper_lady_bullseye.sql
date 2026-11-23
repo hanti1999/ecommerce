@@ -1,0 +1,1 @@
+ALTER TABLE "product_details" ALTER COLUMN "video" DROP NOT NULL;--> statement-breakpoint

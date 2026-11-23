@@ -62,7 +62,7 @@ export const productDetails = pgTable(
     description: text('description').array().notNull(),
     carousel: text('carousel').array().notNull(),
     shortDescription: text('short_description').notNull(),
-    video: text('video').notNull(),
+    video: text('video'),
   },
   (table) => ({
     productIdUnique: uniqueIndex('product_details_product_id_unique').on(
